@@ -10,7 +10,7 @@ A static, single-page site built for GitHub Pages. No build step.
 
 ## Demo requests
 
-The three "Request a demo" buttons (top bar, under the headline, and in the blue band at the bottom) open a short form: first and last name, work email, company name, phone (optional) and **Send request**. Visitors leave their details and see a thank-you; nothing opens their email app and the site never emails them. Each request arrives as an email at the address in `CONTACT_EMAIL`, with the visitor's address as reply-to, and you reply yourself.
+The three "Request a demo" buttons (top bar, under the headline, and in the blue band at the bottom) open a short form: work email, company name, phone (optional) and **Send request**. Visitors leave their details and see a thank-you; nothing opens their email app and the site never emails them. Each request arrives as an email at the address in `CONTACT_EMAIL`, with the visitor's address as reply-to, and you reply yourself.
 
 `CONTACT_EMAIL` is set in the script at the bottom of `index.html`. It is written in parts there so robots that scan pages for addresses don't pick it up (this README is public too, so the address isn't repeated here).
 
@@ -30,31 +30,25 @@ The demo is still at `demo/`, so you can show it in a meeting or send the link a
 
 ## Add or change a case demo
 
-1. Put the clip and its poster image in `assets/`, for example `case-08-sensitivity.mp4` and `case-08-sensitivity.jpg`.
+1. Put the clip and its poster image in `assets/`, for example `case-sensitivity.mp4` and `case-sensitivity.jpg`.
 2. Add one entry to the `CASES` list in the same script:
 
 ```js
-{ n: '08', role: 'rev', roleName: 'Sensitivity', secs: 28,
-  title: 'The scenario question the clip opens with',
+{ n: '05', role: 'prep', roleName: 'Preparer', secs: 12,
+  title: 'Short title of the case',
   text: 'One or two sentences on what the agent does.',
-  src: 'assets/case-08-sensitivity.mp4', poster: 'assets/case-08-sensitivity.jpg' }
+  src: 'assets/case-sensitivity.mp4', poster: 'assets/case-sensitivity.jpg' }
 ```
 
-`roleName` is the tag on the card and `role` sets its colour: `prep` (teal), `rev` (blue) or `appr` (amber). `secs` is the length shown on the card.
+`role` sets the tag colour: `prep` (teal), `rev` (blue) or `appr` (amber).
 
-Clip guidelines: 1920x1080 (so it stays sharp in full screen), H.264 `.mp4` with AAC audio, narration with burned-in captions, about 8 MB or less. The poster is a 1280x720 `.jpg`; the current ones are each clip's opening question card.
-
-Clips start muted (browsers block sound until the visitor acts), so the captions carry the words. The sound button on the clip and under it turns sound on and restarts the clip; clicking the clip opens full screen with sound. Clips advance to the next case when they end, keeping the sound setting.
-
-## Team
-
-The **Team** link in the top bar jumps to the team section, three cards in `index.html` under `<section id="team">`. To change a person, edit their card: initials, name, credentials line and one line of experience.
+Clip guidelines: 5 to 20 seconds, 1920x1080 (so it stays sharp in full screen), H.264 `.mp4`, no audio, about 5 MB or less. Clips play muted and advance to the next case when they end.
 
 ## Files
 
 - `index.html`: the page, its styles and its script
 - `assets/hero-reel.mp4` and `.jpg`: the 90-second narrated QxFlow Audit video under the headline, and its poster. It waits for a click, then plays with sound and the browser's controls.
-- `assets/case-*.mp4` and `.jpg`: the seven narrated QxFlow Audit case clips (28 s each) and their posters
+- `assets/case-*.mp4` and `.jpg`: the four case clips and their posters
 - `assets/favicon.svg`, `assets/og.jpg`: browser icon and link-preview image
 - `demo/index.html`: the interactive demo, not linked from the page
 - `robots.txt`: keeps `demo/` out of search results
