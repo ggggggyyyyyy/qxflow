@@ -42,9 +42,22 @@ The demo is still at `demo/`, so you can show it in a meeting or send the link a
 
 `roleName` is the tag on the card and `role` sets its colour: `prep` (teal), `rev` (blue) or `appr` (amber). `secs` is the length shown on the card.
 
+3. Add its French card text to `CASES_FR`, under the same number: `'08': { roleName: '…', title: '…', text: '…' }`. Without it, the French page shows that card in English.
+
 Clip guidelines: 1920x1080 (so it stays sharp in full screen), H.264 `.mp4` with AAC audio, narration with burned-in captions, about 8 MB or less. The poster is a 1280x720 `.jpg`; the current ones are each clip's opening question card.
 
 Clips start muted (browsers block sound until the visitor acts), so the captions carry the words. The sound button on the clip and under it turns sound on and restarts the clip; clicking the clip opens full screen with sound. Clips advance to the next case when they end, keeping the sound setting.
+
+## English and French
+
+The page is in English and Canadian French, one page with an **EN | FR** switch in the top bar (on phones it shows the other language's button only).
+
+- Which language a visitor sees: the language in the address, if any (`https://qxflow.ca/?lang=fr`, `https://qxflow.ca/?lang=en`), else the language they last chose, else French if their browser is set to French, else English. Choosing a language puts it in the address, so a copied link opens in the same language.
+- The French text is in two lists in the script at the bottom of `index.html`: `CASES_FR` for the case cards and `FR` for everything else. Every translated element in the page carries a `data-i18n` key (text) or `data-i18n-attr` (labels such as `aria-label` and `placeholder`), and `FR` holds the French for each key. **When you change an English text in the page, change its French twin in `FR` too.** A key without a French entry stays in English.
+- To add a new translated text: give the element `data-i18n="some.key"` and add `'some.key': '…'` to `FR`.
+- The videos are narrated and captioned in English only; the French page says so under the headline video and in the Cases intro.
+- Demo requests from the French page arrive with "(French)" in the subject and `language: French` in the email, so you know to reply in French.
+- French typography follows Quebec usage: a non-breaking space before a colon (`&nbsp;` in page text, `\u00a0` in labels and messages), none before `;` `?` `!`.
 
 ## Team
 
@@ -52,7 +65,7 @@ The **Team** link in the top bar jumps to the team section, three cards in `inde
 
 ## Files
 
-- `index.html`: the page, its styles and its script
+- `index.html`: the page, its styles and its script, with the French text in the script
 - `assets/hero-reel.mp4` and `.jpg`: the 90-second narrated QxFlow Audit video under the headline, and its poster. It waits for a click, then plays with sound and the browser's controls.
 - `assets/case-*.mp4` and `.jpg`: the seven narrated QxFlow Audit case clips (28 s each) and their posters
 - `assets/team-*.webp`: team photos on the Team cards
