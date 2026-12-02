@@ -33,7 +33,7 @@ Clip guidelines: 5 to 20 seconds, 1920x1080 (so it stays sharp in full screen), 
 ## Files
 
 - `index.html`: the page, its styles and its script
-- `assets/hero-reel.mp4`: the short reel under the headline
+- `assets/hero-reel.mp4` and `.jpg`: the 90-second narrated QxFlow Audit video under the headline, and its poster. It waits for a click, then plays with sound and the browser's controls.
 - `assets/case-*.mp4` and `.jpg`: the four case clips and their posters
 - `assets/favicon.svg`, `assets/og.jpg`: browser icon and link-preview image
 - `demo/index.html`: the interactive demo the buttons open

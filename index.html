@@ -74,6 +74,17 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:
 .fs{position:absolute;right:14px;bottom:14px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.38);background:rgba(10,27,61,.74);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .15s,transform .15s,opacity .25s}
 .fs:hover{background:rgba(10,27,61,.94);transform:scale(1.06)}
 .fs:focus-visible{outline:2px solid #fff;outline-offset:2px}
+/* hero video: waits for a click, then plays with sound and the browser's own controls */
+#heroFrame video{cursor:default}
+.play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;width:100%;margin:0;padding:0;border:0;background:linear-gradient(rgba(10,27,61,.06),rgba(10,27,61,.34));color:#fff;font:inherit;cursor:pointer}
+.play .pbtn{width:84px;height:84px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:rgba(10,27,61,.8);border:1px solid rgba(255,255,255,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 14px 36px rgba(10,27,61,.32);transition:transform .15s,background .15s}
+.play .pbtn svg{margin-left:5px}
+.play:hover .pbtn{transform:scale(1.06);background:rgba(10,27,61,.95)}
+.play:focus-visible{outline:none}
+.play:focus-visible .pbtn{outline:2px solid #fff;outline-offset:3px}
+.play .plbl{font-family:var(--mono);font-size:13px;letter-spacing:.04em;padding:7px 14px;border-radius:999px;background:rgba(10,27,61,.78)}
+#heroFrame.playing .play{display:none}
+@media (max-width:900px){.play .pbtn{width:64px;height:64px}.play .pbtn svg{width:24px;height:24px}.play .plbl{font-size:12px}}
 .fsbar{display:none;position:absolute;left:50%;bottom:22px;z-index:2;transform:translateX(-50%);align-items:center;gap:12px;max-width:calc(100% - 140px);padding:8px 10px;border-radius:999px;background:rgba(10,27,61,.8);color:#fff;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:opacity .25s}
 .fsbar .nb{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.3);color:#fff}
 .fsbar .nb:hover{background:rgba(255,255,255,.24);border-color:rgba(255,255,255,.5)}
@@ -209,10 +220,10 @@ footer p{margin:0;max-width:70ch}
         <li>Every step logged and reproducible</li>
       </ul>
       <div class="frame" id="heroFrame">
-        <video id="heroVideo" muted loop playsinline preload="metadata" poster="assets/hero-reel.jpg" aria-label="Short reel of QxFlow agents at work: a stale lapse table caught, a roll-forward closing, a review challenge and a cited answer">
+        <video id="heroVideo" playsinline preload="metadata" poster="assets/hero-reel.jpg" aria-label="QxFlow Audit: a 90-second product video with narration and captions">
           <source src="assets/hero-reel.mp4" type="video/mp4">
         </video>
-        <button class="fs" type="button" data-fs="heroFrame" aria-label="Play full screen" title="Full screen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 6V2h4M10 2h4v4M14 10v4h-4M6 14H2v-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="play" type="button" id="heroPlay" aria-label="Play the 90-second video with sound"><span class="pbtn"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg></span><span class="plbl">Watch with sound &middot; 1:30</span></button>
       </div>
       <p class="note">Illustrative data: fictional models, people and figures. The AXIS window is a simplified stand-in, not the actual product interface.</p>
     </div>
@@ -340,7 +351,7 @@ var CASES = [
   var caseFrame = document.getElementById('caseFrame');
   var tabs = [];
   var current = -1;
-  var visible = { hero: false, cases: false };
+  var visible = { cases: false };
   function two(n) { return (n < 10 ? '0' : '') + n; }
   function play(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
   function el(tag, cls, text) {
@@ -404,21 +415,38 @@ var CASES = [
     tabs[current].querySelector('.bar i').style.width = (100 * video.currentTime / video.duration).toFixed(1) + '%';
   });
   video.addEventListener('ended', function () { select((current + 1) % CASES.length, true); });
-  if (reduce) { video.controls = true; hero.controls = true; }
+  if (reduce) video.controls = true;
   select(0, false);
 
-  // play videos only while they are on screen
+  // play the case clips only while they are on screen
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var isHero = e.target === hero;
-        var on = e.isIntersecting && e.intersectionRatio > (isHero ? 0.08 : 0.35);
-        visible[isHero ? 'hero' : 'cases'] = on;
+        var on = e.isIntersecting && e.intersectionRatio > 0.35;
+        visible.cases = on;
         if (on) play(e.target); else e.target.pause();
       });
-    }, { threshold: [0, 0.08, 0.35, 0.7] });
-    io.observe(hero); io.observe(video);
-  } else if (!reduce) { visible.hero = true; play(hero); }
+    }, { threshold: [0, 0.35, 0.7] });
+    io.observe(video);
+  }
+
+  // hero video: waits for a click, then plays with sound and the browser's own controls
+  var heroFrame = document.getElementById('heroFrame');
+  function heroReset() { heroFrame.classList.remove('playing'); hero.controls = false; }
+  document.getElementById('heroPlay').addEventListener('click', function () {
+    heroFrame.classList.add('playing');
+    hero.controls = true;
+    hero.muted = false;
+    play(hero);
+    try { hero.focus({ preventScroll: true }); } catch (e) {}
+  });
+  // at the end: leave full screen, then show the poster and play button again (the last frame is blank)
+  hero.addEventListener('ended', function () {
+    if (fsEl() === hero) (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    else if (hero.webkitDisplayingFullscreen) { try { hero.webkitExitFullscreen(); } catch (e) {} }
+    heroReset();
+    hero.load();
+  });
 
   // full screen: the button, or a click on the clip itself
   function fsEl() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
@@ -436,12 +464,10 @@ var CASES = [
     fsButtons[m].addEventListener('click', function () { toggleFs(document.getElementById(this.getAttribute('data-fs'))); });
   }
   if (!reduce) {
-    [hero, video].forEach(function (v) {
-      v.addEventListener('click', function () {
-        var frame = v.parentNode;
-        if (fsEl() === frame) { if (v.paused) play(v); else v.pause(); }
-        else toggleFs(frame);
-      });
+    video.addEventListener('click', function () {
+      var frame = video.parentNode;
+      if (fsEl() === frame) { if (video.paused) play(video); else video.pause(); }
+      else toggleFs(frame);
     });
   }
   var idleTimer;
@@ -463,7 +489,7 @@ var CASES = [
       fsButtons[q].setAttribute('title', f ? 'Exit full screen' : 'Full screen');
     }
     if (f) wake();
-    else if (!reduce) { if (visible.cases) play(video); if (visible.hero) play(hero); }
+    else if (!reduce && visible.cases) play(video);
   }
   document.addEventListener('fullscreenchange', onFsChange);
   document.addEventListener('webkitfullscreenchange', onFsChange);
@@ -481,7 +507,7 @@ var CASES = [
   function heal() {
     if (document.hidden || navigator.onLine === false) return;
     if (broken(video)) { video.load(); if (visible.cases && !reduce) play(video); }
-    if (broken(hero)) { hero.load(); if (visible.hero && !reduce) play(hero); }
+    if (broken(hero)) { hero.load(); heroReset(); }
   }
   setInterval(heal, 5000);
   window.addEventListener('online', heal);
