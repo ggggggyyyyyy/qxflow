@@ -46,6 +46,10 @@ Clip guidelines: 1920x1080 (so it stays sharp in full screen), H.264 `.mp4` with
 
 Clips start muted (browsers block sound until the visitor acts), so the captions carry the words. The sound button on the clip and under it turns sound on and restarts the clip; clicking the clip opens full screen with sound. Clips advance to the next case when they end, keeping the sound setting.
 
+## Team
+
+The **Team** link in the top bar jumps to the team section, three cards in `index.html` under `<section id="team">`. To change a person, edit their card: initials, name, credentials line and one line of experience.
+
 ## Files
 
 - `index.html`: the page, its styles and its script
