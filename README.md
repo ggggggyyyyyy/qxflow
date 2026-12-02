@@ -48,13 +48,14 @@ Clips start muted (browsers block sound until the visitor acts), so the captions
 
 ## Team
 
-The **Team** link in the top bar jumps to the team section, three cards in `index.html` under `<section id="team">`. To change a person, edit their card: initials, name, credentials line and one line of experience.
+The **Team** link in the top bar jumps to the team section, three cards in `index.html` under `<section id="team">`. To change a person, edit their card: photo (or initials), name, credentials line, one line of experience and profile links. Photos are square 160×160 images in `assets/`, named `team-<name>.webp`.
 
 ## Files
 
 - `index.html`: the page, its styles and its script
 - `assets/hero-reel.mp4` and `.jpg`: the 90-second narrated QxFlow Audit video under the headline, and its poster. It waits for a click, then plays with sound and the browser's controls.
 - `assets/case-*.mp4` and `.jpg`: the seven narrated QxFlow Audit case clips (28 s each) and their posters
+- `assets/team-*.webp`: team photos on the Team cards
 - `assets/favicon.svg`, `assets/og.jpg`: browser icon and link-preview image
 - `demo/index.html`: the interactive demo, not linked from the page
 - `robots.txt`: keeps `demo/` out of search results
