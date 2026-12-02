@@ -169,6 +169,14 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:
 .rule p{margin:8px 0 0;color:var(--ink2);font-size:15.5px}
 .tint{background:#EDF2F9}
 
+/* team */
+.person .who{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-family:var(--disp);font-weight:600;font-size:17px;letter-spacing:.01em;color:#fff}
+.avatar.act{background:var(--tealink)}
+.avatar.ai{background:var(--blue)}
+.person h3{margin-top:18px}
+.person .cred{margin-top:6px;font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--blue)}
+
 /* call to action */
 .band{position:relative;overflow:hidden;border-radius:28px;padding:72px 56px;color:#fff;background:linear-gradient(155deg,#2256A8 0%,#1A4283 46%,#17497C 100%)}
 .band:before{content:'';position:absolute;inset:0;background:radial-gradient(700px 460px at 92% -10%,rgba(110,184,255,.6),rgba(110,184,255,0) 65%),radial-gradient(620px 460px at -8% 118%,rgba(44,232,204,.5),rgba(44,232,204,0) 62%)}
@@ -252,6 +260,7 @@ html.modal-open{overflow:hidden}
       <a href="#cases">Cases</a>
       <a href="#roles">Who it's for</a>
       <a href="#principles">Principles</a>
+      <a href="#team">Team</a>
     </nav>
     <button class="btn pri sm" type="button" data-demo>Request a demo</button>
   </div>
@@ -336,6 +345,33 @@ html.modal-open{overflow:hidden}
         <div class="rule"><span class="n">03</span><h3>Check &ne; review</h3><p>Rule-based self-checks, plus an independent reviewer agent.</p></div>
         <div class="rule"><span class="n">04</span><h3>Humans approve</h3><p>Assumption changes and sign-off stay with actuaries.</p></div>
         <div class="rule"><span class="n">05</span><h3>Fully traceable</h3><p>Data versions, code, parameters and sources logged.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="team">
+    <div class="wrap">
+      <span class="kicker">Team</span>
+      <h2>Actuarial practice meets <em>LLM research.</em></h2>
+      <div class="grid3">
+        <div class="card person">
+          <div class="who"><span class="avatar act" aria-hidden="true">SC</span><span class="chip prep">Actuarial</span></div>
+          <h3>Siqi Cheng</h3>
+          <p class="cred">ASA &middot; ACIA</p>
+          <p>5 years in the actuarial industry.</p>
+        </div>
+        <div class="card person">
+          <div class="who"><span class="avatar ai" aria-hidden="true">YG</span><span class="chip rev">AI research</span></div>
+          <h3>Yu Gu</h3>
+          <p class="cred">PhD, McGill University</p>
+          <p>LLM scientist, 2 years in industry.</p>
+        </div>
+        <div class="card person">
+          <div class="who"><span class="avatar ai" aria-hidden="true">XW</span><span class="chip rev">AI research</span></div>
+          <h3>Xinyu Wang</h3>
+          <p class="cred">PhD, McGill University</p>
+          <p>LLM scientist, 3 years in industry.</p>
+        </div>
       </div>
     </div>
   </section>
