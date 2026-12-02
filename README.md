@@ -10,7 +10,7 @@ A static, single-page site built for GitHub Pages. No build step.
 
 ## Demo requests
 
-The three "Request a demo" buttons (top bar, under the headline, and in the blue band at the bottom) open a short form: work email, company name, phone (optional) and **Send request**. Visitors leave their details and see a thank-you; nothing opens their email app and the site never emails them. Each request arrives as an email at the address in `CONTACT_EMAIL`, with the visitor's address as reply-to, and you reply yourself.
+The three "Request a demo" buttons (top bar, under the headline, and in the blue band at the bottom) open a short form: first and last name, work email, company name, phone (optional) and **Send request**. Visitors leave their details and see a thank-you; nothing opens their email app and the site never emails them. Each request arrives as an email at the address in `CONTACT_EMAIL`, with the visitor's address as reply-to, and you reply yourself.
 
 `CONTACT_EMAIL` is set in the script at the bottom of `index.html`. It is written in parts there so robots that scan pages for addresses don't pick it up (this README is public too, so the address isn't repeated here).
 
