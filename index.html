@@ -43,7 +43,7 @@ a{color:inherit}
 .nav nav{margin-left:auto;display:flex;gap:28px;font-size:15px}
 .nav nav a{color:var(--ink2);text-decoration:none}
 .nav nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;font-family:inherit;font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer}
 .btn.pri{background:var(--ink);color:#fff}
 .btn.pri:hover{background:#14306B}
 .btn.sec{background:#fff;border-color:var(--line);color:var(--ink)}
@@ -175,6 +175,43 @@ footer{padding:44px 0 56px;color:var(--ink3);font-size:14px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:flex-start;justify-content:space-between}
 footer p{margin:0;max-width:70ch}
 
+/* demo request: every "Request a demo" button opens this dialog */
+html.modal-open{overflow:hidden}
+.ask{width:min(540px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);margin:auto;padding:0;border:0;border-radius:24px;background:transparent;color:var(--ink);overflow:visible}
+.ask::backdrop{background:rgba(10,27,61,.5);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.ask[open]{animation:askIn .22s ease-out}
+@keyframes askIn{from{opacity:0;transform:translateY(10px) scale(.985)}to{opacity:1;transform:none}}
+.ask-card{position:relative;overflow:auto;max-height:calc(100vh - 32px);background:#fff;border:1px solid var(--line);border-radius:24px;padding:40px 40px 30px;box-shadow:0 40px 110px rgba(10,27,61,.32)}
+.ask-card:before{content:'';position:absolute;left:0;right:0;top:0;height:190px;pointer-events:none;background:radial-gradient(440px 190px at 100% 0,rgba(31,86,197,.11),rgba(31,86,197,0) 70%),radial-gradient(360px 170px at 0 0,rgba(18,181,164,.09),rgba(18,181,164,0) 70%)}
+.ask-card>*{position:relative}
+.ask h2{font-size:clamp(28px,3.2vw,36px);max-width:none;margin-top:12px}
+.ask-lede{margin:12px 0 0;color:var(--ink2);font-size:16.5px}
+.ask-x{position:absolute;top:14px;right:14px;z-index:1;width:40px;height:40px;padding:0;border-radius:50%;border:0;background:transparent;color:var(--ink3);display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.ask-x:hover{background:#EEF2F8;color:var(--ink)}
+.ask-x:focus-visible,.ask-done h2:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ask-done h2:focus{outline:none}
+.fld{display:block;margin-top:20px}
+.fld>span{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
+.fld input{display:block;width:100%;height:52px;padding:0 16px;border:1px solid #C9D4E5;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
+.fld input::placeholder{color:#8794AA}
+.fld input:hover{border-color:#AFC0DA}
+.fld input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(31,86,197,.15)}
+.ask .send{width:100%;height:52px;margin-top:26px;font-size:16px}
+.ask .send[disabled]{opacity:.72;cursor:progress}
+.ask-err{margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#FFF2EE;border:1px solid #F4CDBF;color:#8A2C0D;font-size:14.5px;line-height:1.45}
+.ask-err a{font-weight:600}
+.ask-fine{margin:14px 0 0;text-align:center;font-size:13px;color:var(--ink3)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.ask-done{text-align:center;padding:10px 0 4px}
+.ask-ok{display:inline-flex;width:60px;height:60px;border-radius:50%;align-items:center;justify-content:center;background:#DDF7F2;color:var(--tealink)}
+.ask-done h2{margin:18px auto 0}
+.ask-done p{margin:12px auto 0;max-width:36ch;color:var(--ink2)}
+.ask-done p b{color:var(--ink);font-weight:600;word-break:break-all}
+.fld>span i{font-style:normal;font-weight:400;color:var(--ink3)}
+.ask-done .btn{margin-top:26px}
+@media (max-width:560px){.ask,.ask-card{border-radius:20px}.ask-card{padding:36px 22px 24px}}
+@media (prefers-reduced-motion:reduce){.ask[open]{animation:none}}
+
 @media (max-width:900px){
   .dbr{display:none}
   .nav nav{display:none}
@@ -203,7 +240,7 @@ footer p{margin:0;max-width:70ch}
       <a href="#roles">Who it's for</a>
       <a href="#principles">Principles</a>
     </nav>
-    <a class="btn pri sm" href="demo/">Try the demo</a>
+    <button class="btn pri sm" type="button" data-demo>Request a demo</button>
   </div>
 </header>
 
@@ -214,7 +251,7 @@ footer p{margin:0;max-width:70ch}
       <h1>AI agents for Canadian<br class="dbr"> <em>life actuarial teams.</em></h1>
       <p class="lede">QxFlow checks inputs, runs valuations, reviews results and drafts the Appointed Actuary&rsquo;s Report. It works on your infrastructure, inside your existing models. Code calculates every number. Actuaries approve every change.</p>
       <div class="cta">
-        <a class="btn pri" href="demo/">Try the free demo</a>
+        <button class="btn pri" type="button" data-demo>Request a demo</button>
         <a class="btn sec" href="#cases">Watch the cases</a>
       </div>
       <ul class="proof">
@@ -291,10 +328,10 @@ footer p{margin:0;max-width:70ch}
   <section id="contact" style="padding-top:0">
     <div class="wrap">
       <div class="band">
-        <h2>Try it on a run <em>that went wrong.</em></h2>
-        <p>The free demo opens an October valuation whose batch ran on last month&rsquo;s assumption set. Find the cause, replace the file, rerun through the gate and send it for review.</p>
-        <div class="cta"><a class="btn light" href="demo/">Open the free demo</a></div>
-        <span class="mono">Synthetic data &middot; simulated batch run &middot; runs in your browser</span>
+        <h2>See it on a run <em>that went wrong.</em></h2>
+        <p>In a live walkthrough, we open an October valuation whose batch ran on last month&rsquo;s assumption set, find the cause, replace the file, rerun through the gate and send it for review.</p>
+        <div class="cta"><button class="btn light" type="button" data-demo>Request a demo</button></div>
+        <span class="mono">Synthetic data &middot; live walkthrough &middot; we reply to set up a time</span>
       </div>
     </div>
   </section>
@@ -307,15 +344,46 @@ footer p{margin:0;max-width:70ch}
   </div>
 </footer>
 
+<dialog class="ask" id="demoDialog" aria-label="Request a demo">
+  <div class="ask-card">
+    <button class="ask-x" type="button" data-close aria-label="Close"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+    <div id="demoAsk">
+      <span class="kicker">Request a demo</span>
+      <h2>See QxFlow <em>with our team.</em></h2>
+      <p class="ask-lede">Leave your contact details. Our team will get back to you to set up a meeting and walk you through the demo.</p>
+      <form id="demoForm">
+        <label class="fld"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="120" placeholder="name@company.com" autofocus></label>
+        <label class="fld"><span>Company name</span><input type="text" name="company" autocomplete="organization" required maxlength="120" placeholder="Your company"></label>
+        <label class="fld"><span>Phone <i>(optional)</i></span><input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="+1 416 555 0100"></label>
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <p class="ask-err" id="demoErr" role="alert" hidden></p>
+        <button class="btn pri send" type="submit">Send request</button>
+        <p class="ask-fine">We use these details only to arrange your demo.</p>
+      </form>
+    </div>
+    <div class="ask-done" id="demoDone" hidden>
+      <span class="ask-ok"><svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <h2 id="demoDoneTitle" tabindex="-1">Request sent. <em>Thank you.</em></h2>
+      <p>We&rsquo;ve received your details. Our team will get back to you to arrange a meeting.</p>
+      <button class="btn sec" type="button" data-close>Close</button>
+    </div>
+  </div>
+</dialog>
+
 <script>
 /* ------------------------------------------------------------------
-   Site settings. Edit these two blocks; nothing else needs to change.
+   Site settings. Edit these three blocks; nothing else needs to change.
    ------------------------------------------------------------------ */
-// 1) Contact address. Not used on the page yet: the demo buttons open demo/.
-//    To add a contact link later, give any <a> the attribute data-mail and set this address.
-var CONTACT_EMAIL = 'YOUR-EMAIL@example.com';
+// 1) Contact address: demo requests are delivered here. It is written in parts so robots that scan
+//    pages for addresses don't pick it up. The form shows it only if a request fails to send.
+var CONTACT_EMAIL = 'christina.cheng' + '@' + 'qxflow.ca';
 
-// 2) The case demos. To add one: put its .mp4 and .jpg in assets/ and add a line here.
+// 2) Demo requests. "Send request" delivers the visitor's work email, company and phone to CONTACT_EMAIL
+//    through Web3Forms (free up to 250 a month), and you reply yourself. Visitors get no email.
+//    To get the key: go to https://web3forms.com, enter CONTACT_EMAIL, and the key arrives in that inbox.
+var DEMO_FORM_KEY = 'd8be760b-d29e-411d-9da4-d9362b541da9';
+
+// 3) The case demos. To add one: put its .mp4 and .jpg in assets/ and add a line here.
 //    role is "prep", "rev" or "appr". Keep clips 5 to 20 seconds, muted, 1920x1080.
 var CASES = [
   { n: '01', role: 'prep', roleName: 'Preparer', secs: 20,
@@ -515,6 +583,140 @@ var CASES = [
   setInterval(heal, 5000);
   window.addEventListener('online', heal);
   document.addEventListener('visibilitychange', heal);
+
+  // demo requests: every [data-demo] button opens the form; each request is emailed through Web3Forms
+  var dlg = document.getElementById('demoDialog');
+  var form = document.getElementById('demoForm');
+  var fEmail = form.elements.email, fCompany = form.elements.company, fPhone = form.elements.phone;
+  var fTrap = form.elements.website;
+  var sendBtn = form.querySelector('.send');
+  var errEl = document.getElementById('demoErr');
+  var askView = document.getElementById('demoAsk');
+  var doneView = document.getElementById('demoDone');
+  var mailOk = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var keySet = !!DEMO_FORM_KEY && !/^YOUR-/i.test(DEMO_FORM_KEY);
+  var mailSet = mailOk.test(CONTACT_EMAIL) && !/^YOUR-|@example\.com$/i.test(CONTACT_EMAIL);
+  var sent = false, downOnBackdrop = false;
+  function openAsk() {
+    if (sent) { sent = false; form.reset(); askView.hidden = false; doneView.hidden = true; }
+    errEl.hidden = true;
+    if (typeof dlg.showModal !== 'function') {   // very old browsers: open an email instead
+      if (mailSet) location.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent('QxFlow demo request');
+      return;
+    }
+    if (!dlg.open) dlg.showModal();
+    lockScroll(true);
+  }
+  // stop the page behind from scrolling, without letting it shift when its scrollbar goes away
+  function lockScroll(on) {
+    var root = document.documentElement;
+    if (on && !root.classList.contains('modal-open')) {
+      var bar = window.innerWidth - root.clientWidth;
+      if (bar > 0) document.body.style.paddingRight = bar + 'px';
+      root.classList.add('modal-open');
+    } else if (!on) {
+      root.classList.remove('modal-open');
+      document.body.style.paddingRight = '';
+    }
+  }
+  function closeAsk() { if (dlg.open) dlg.close(); }
+  dlg.addEventListener('close', function () { lockScroll(false); });
+  // a click on the dimmed backdrop closes it, but not a text selection that ends there
+  dlg.addEventListener('pointerdown', function (e) { downOnBackdrop = e.target === dlg; });
+  dlg.addEventListener('click', function (e) {
+    if (e.target === dlg && downOnBackdrop) closeAsk();
+    downOnBackdrop = false;
+  });
+  var closers = dlg.querySelectorAll('[data-close]');
+  for (var d = 0; d < closers.length; d++) closers[d].addEventListener('click', closeAsk);
+  var openers = document.querySelectorAll('[data-demo]');
+  for (var o = 0; o < openers.length; o++) {
+    openers[o].addEventListener('click', function (e) { e.preventDefault(); openAsk(); });
+  }
+  if (location.hash === '#request-demo') openAsk();   // a shareable link that opens the form
+
+  function clearMsg() { this.setCustomValidity(''); }
+  fEmail.addEventListener('input', clearMsg);
+  fCompany.addEventListener('input', clearMsg);
+  fPhone.addEventListener('input', clearMsg);
+  function busy(on) {
+    sendBtn.disabled = on;
+    sendBtn.textContent = on ? 'Sending…' : 'Send request';
+  }
+  function showDone() {
+    sent = true;
+    errEl.hidden = true;
+    askView.hidden = true;
+    doneView.hidden = false;
+    document.getElementById('demoDoneTitle').focus();
+  }
+  // only if a request fails to send: offer the address, with their details already in the email
+  function showError(email, company, phone) {
+    errEl.textContent = 'Sorry, your request didn’t go through. Please try again';
+    if (mailSet) {
+      var a = el('a', null, CONTACT_EMAIL);
+      a.href = 'mailto:' + CONTACT_EMAIL +
+        '?subject=' + encodeURIComponent('QxFlow demo request: ' + company) +
+        '&body=' + encodeURIComponent('Hello QxFlow team,\r\n\r\nWe would like to see a demo of QxFlow.\r\n\r\n' +
+          'Company: ' + company + '\r\nWork email: ' + email + (phone ? '\r\nPhone: ' + phone : '') + '\r\n');
+      errEl.appendChild(document.createTextNode(', or email us at '));
+      errEl.appendChild(a);
+      errEl.appendChild(document.createTextNode('.'));
+    } else {
+      errEl.appendChild(document.createTextNode(' in a few minutes.'));
+    }
+    errEl.hidden = false;
+  }
+  function postRequest(data) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 20000) : 0;
+    return fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(data),
+      signal: ctrl ? ctrl.signal : undefined
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        clearTimeout(timer);
+        if (!r.ok || j.success === false) throw new Error(j.message || 'HTTP ' + r.status);
+        return j;
+      });
+    }, function (err) { clearTimeout(timer); throw err; });
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (sendBtn.disabled) return;
+    var email = fEmail.value.trim(), company = fCompany.value.trim(), phone = fPhone.value.trim();
+    var digits = phone.replace(/\D/g, '').length;
+    fEmail.setCustomValidity(mailOk.test(email) ? '' : 'Please enter your work email, like name@company.com.');
+    fCompany.setCustomValidity(company ? '' : 'Please enter your company name.');
+    fPhone.setCustomValidity(!phone || (digits >= 7 && digits <= 20 && /^[\d\s+().\/xet-]+$/i.test(phone)) ? ''
+      : 'Please enter a phone number we can call, or leave it empty.');
+    if (!form.reportValidity()) return;
+    errEl.hidden = true;
+    if (fTrap.value) { showDone(); return; }   // only bots fill the hidden field: drop it quietly
+    if (!keySet) {
+      if (window.console) console.warn('QxFlow: set DEMO_FORM_KEY near the top of the script in index.html');
+      showError(email, company, phone);
+      return;
+    }
+    busy(true);
+    postRequest({
+      access_key: DEMO_FORM_KEY,
+      subject: 'QxFlow demo request: ' + company,
+      from_name: 'QxFlow website',
+      email: email,          // Web3Forms makes this the reply-to address
+      company: company,
+      phone: phone || 'not given'
+    }).then(function () {
+      busy(false);
+      showDone();
+    }, function (err) {
+      busy(false);
+      if (window.console) console.warn('QxFlow demo request failed:', err && err.message);
+      showError(email, company, phone);
+    });
+  });
 })();
 </script>
 </body>
