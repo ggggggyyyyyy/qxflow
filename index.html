@@ -175,9 +175,11 @@ h2 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:
 .avatar.act{background:var(--tealink)}
 .avatar.ai{background:var(--blue)}
 .person h3{margin-top:18px}
-.person .scholar{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--blue);text-decoration:none}
-.person .scholar:hover{text-decoration:underline}
-.person .scholar:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.person .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+.person .ext{display:inline-flex;align-items:center;gap:6px;font-size:14.5px;font-weight:600;color:var(--blue);text-decoration:none}
+.person .ext:hover{text-decoration:underline}
+.person .ext:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+img.avatar{object-fit:cover;background:#E9EEF6;box-shadow:0 0 0 1px var(--line)}
 .person .cred{margin-top:6px;font-family:var(--mono);font-size:13px;letter-spacing:.02em;color:var(--blue)}
 
 /* call to action */
@@ -362,20 +364,21 @@ html.modal-open{overflow:hidden}
           <h3>Christina Cheng</h3>
           <p class="cred">ASA &middot; ACIA</p>
           <p>5 years in the actuarial industry.</p>
+          <div class="links"><a class="ext" href="https://www.linkedin.com/in/christina-cheng-asa/" target="_blank" rel="noopener" aria-label="Christina Cheng on LinkedIn (opens in a new tab)">LinkedIn <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
         <div class="card person">
           <div class="who"><span class="avatar ai" aria-hidden="true">YG</span><span class="chip rev">AI research</span></div>
           <h3>Yu Gu</h3>
           <p class="cred">PhD, McGill University</p>
           <p>LLM scientist, 2 years in an AI lab.</p>
-          <a class="scholar" href="https://scholar.google.ca/citations?user=NEJQSegAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Yu Gu on Google Scholar (opens in a new tab)">Google Scholar <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="links"><a class="ext" href="https://scholar.google.ca/citations?user=NEJQSegAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Yu Gu on Google Scholar (opens in a new tab)">Google Scholar <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="ext" href="https://www.linkedin.com/in/yugu97/" target="_blank" rel="noopener" aria-label="Yu Gu on LinkedIn (opens in a new tab)">LinkedIn <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
         <div class="card person">
           <div class="who"><span class="avatar ai" aria-hidden="true">XW</span><span class="chip rev">AI research</span></div>
           <h3>Xinyu Wang</h3>
           <p class="cred">PhD, McGill University</p>
           <p>LLM scientist, 3 years in the AI industry.</p>
-          <a class="scholar" href="https://scholar.google.com/citations?user=gNQIDzQAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Xinyu Wang on Google Scholar (opens in a new tab)">Google Scholar <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <div class="links"><a class="ext" href="https://scholar.google.com/citations?user=gNQIDzQAAAAJ&amp;hl=en" target="_blank" rel="noopener" aria-label="Xinyu Wang on Google Scholar (opens in a new tab)">Google Scholar <svg viewBox="0 0 12 12" width="12" height="12" aria-hidden="true"><path d="M4 2.5h5.5V8M9.2 2.8 2.5 9.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
         </div>
       </div>
     </div>
