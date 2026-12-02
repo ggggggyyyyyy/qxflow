@@ -199,6 +199,8 @@ html.modal-open{overflow:hidden}
 .ask-x:focus-visible,.ask-done h2:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .ask-done h2:focus{outline:none}
 .fld{display:block;margin-top:20px}
+.fld-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 14px}
+@media (max-width:340px){.fld-row{grid-template-columns:minmax(0,1fr)}}
 .fld>span{display:block;font-size:14px;font-weight:600;margin-bottom:8px}
 .fld input{display:block;width:100%;height:52px;padding:0 16px;border:1px solid #C9D4E5;border-radius:12px;background:#fff;color:var(--ink);font:inherit;font-size:16px;transition:border-color .15s,box-shadow .15s}
 .fld input::placeholder{color:#8794AA}
@@ -365,7 +367,11 @@ html.modal-open{overflow:hidden}
       <h2>See QxFlow <em>with our team.</em></h2>
       <p class="ask-lede">Leave your contact details. Our team will get back to you to set up a meeting and walk you through the demo.</p>
       <form id="demoForm">
-        <label class="fld"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="120" placeholder="name@company.com" autofocus></label>
+        <div class="fld-row">
+          <label class="fld"><span>First name</span><input type="text" name="first_name" autocomplete="given-name" required maxlength="60" autofocus></label>
+          <label class="fld"><span>Last name</span><input type="text" name="last_name" autocomplete="family-name" required maxlength="60"></label>
+        </div>
+        <label class="fld"><span>Work email</span><input type="email" name="email" autocomplete="email" required maxlength="120" placeholder="name@company.com"></label>
         <label class="fld"><span>Company name</span><input type="text" name="company" autocomplete="organization" required maxlength="120" placeholder="Your company"></label>
         <label class="fld"><span>Phone <i>(optional)</i></span><input type="tel" name="phone" autocomplete="tel" maxlength="40" placeholder="+1 416 555 0100"></label>
         <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
@@ -391,7 +397,7 @@ html.modal-open{overflow:hidden}
 //    pages for addresses don't pick it up. The form shows it only if a request fails to send.
 var CONTACT_EMAIL = 'christina.cheng' + '@' + 'qxflow.ca';
 
-// 2) Demo requests. "Send request" delivers the visitor's work email, company and phone to CONTACT_EMAIL
+// 2) Demo requests. "Send request" delivers the visitor's name, work email, company and phone to CONTACT_EMAIL
 //    through Web3Forms (free up to 250 a month), and you reply yourself. Visitors get no email.
 //    To get the key: go to https://web3forms.com, enter CONTACT_EMAIL, and the key arrives in that inbox.
 var DEMO_FORM_KEY = 'd8be760b-d29e-411d-9da4-d9362b541da9';
@@ -640,6 +646,7 @@ var CASES = [
   // demo requests: every [data-demo] button opens the form; each request is emailed through Web3Forms
   var dlg = document.getElementById('demoDialog');
   var form = document.getElementById('demoForm');
+  var fFirst = form.elements.first_name, fLast = form.elements.last_name;
   var fEmail = form.elements.email, fCompany = form.elements.company, fPhone = form.elements.phone;
   var fTrap = form.elements.website;
   var sendBtn = form.querySelector('.send');
@@ -689,29 +696,30 @@ var CASES = [
   if (location.hash === '#request-demo') openAsk();   // a shareable link that opens the form
 
   function clearMsg() { this.setCustomValidity(''); }
-  fEmail.addEventListener('input', clearMsg);
-  fCompany.addEventListener('input', clearMsg);
-  fPhone.addEventListener('input', clearMsg);
+  [fFirst, fLast, fEmail, fCompany, fPhone].forEach(function (f) { f.addEventListener('input', clearMsg); });
   function busy(on) {
     sendBtn.disabled = on;
     sendBtn.textContent = on ? 'Sending…' : 'Send request';
   }
-  function showDone() {
+  function showDone(first) {
     sent = true;
     errEl.hidden = true;
     askView.hidden = true;
     doneView.hidden = false;
-    document.getElementById('demoDoneTitle').focus();
+    var title = document.getElementById('demoDoneTitle');
+    title.querySelector('em').textContent = first ? 'Thank you, ' + first + '.' : 'Thank you.';
+    title.focus();
   }
   // only if a request fails to send: offer the address, with their details already in the email
-  function showError(email, company, phone) {
+  function showError(d) {
     errEl.textContent = 'Sorry, your request didn’t go through. Please try again';
     if (mailSet) {
       var a = el('a', null, CONTACT_EMAIL);
       a.href = 'mailto:' + CONTACT_EMAIL +
-        '?subject=' + encodeURIComponent('QxFlow demo request: ' + company) +
+        '?subject=' + encodeURIComponent('QxFlow demo request: ' + d.company) +
         '&body=' + encodeURIComponent('Hello QxFlow team,\r\n\r\nWe would like to see a demo of QxFlow.\r\n\r\n' +
-          'Company: ' + company + '\r\nWork email: ' + email + (phone ? '\r\nPhone: ' + phone : '') + '\r\n');
+          'Name: ' + d.first + ' ' + d.last + '\r\nCompany: ' + d.company + '\r\nWork email: ' + d.email +
+          (d.phone ? '\r\nPhone: ' + d.phone : '') + '\r\n');
       errEl.appendChild(document.createTextNode(', or email us at '));
       errEl.appendChild(a);
       errEl.appendChild(document.createTextNode('.'));
@@ -739,35 +747,42 @@ var CASES = [
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (sendBtn.disabled) return;
-    var email = fEmail.value.trim(), company = fCompany.value.trim(), phone = fPhone.value.trim();
-    var digits = phone.replace(/\D/g, '').length;
-    fEmail.setCustomValidity(mailOk.test(email) ? '' : 'Please enter your work email, like name@company.com.');
-    fCompany.setCustomValidity(company ? '' : 'Please enter your company name.');
-    fPhone.setCustomValidity(!phone || (digits >= 7 && digits <= 20 && /^[\d\s+().\/xet-]+$/i.test(phone)) ? ''
+    var d = {
+      first: fFirst.value.trim(), last: fLast.value.trim(), email: fEmail.value.trim(),
+      company: fCompany.value.trim(), phone: fPhone.value.trim()
+    };
+    var digits = d.phone.replace(/\D/g, '').length;
+    fFirst.setCustomValidity(d.first ? '' : 'Please enter your first name.');
+    fLast.setCustomValidity(d.last ? '' : 'Please enter your last name.');
+    fEmail.setCustomValidity(mailOk.test(d.email) ? '' : 'Please enter your work email, like name@company.com.');
+    fCompany.setCustomValidity(d.company ? '' : 'Please enter your company name.');
+    fPhone.setCustomValidity(!d.phone || (digits >= 7 && digits <= 20 && /^[\d\s+().\/xet-]+$/i.test(d.phone)) ? ''
       : 'Please enter a phone number we can call, or leave it empty.');
     if (!form.reportValidity()) return;
     errEl.hidden = true;
-    if (fTrap.value) { showDone(); return; }   // only bots fill the hidden field: drop it quietly
+    if (fTrap.value) { showDone(d.first); return; }   // only bots fill the hidden field: drop it quietly
     if (!keySet) {
       if (window.console) console.warn('QxFlow: set DEMO_FORM_KEY near the top of the script in index.html');
-      showError(email, company, phone);
+      showError(d);
       return;
     }
     busy(true);
     postRequest({
       access_key: DEMO_FORM_KEY,
-      subject: 'QxFlow demo request: ' + company,
+      subject: 'QxFlow demo request: ' + d.first + ' ' + d.last + ', ' + d.company,
       from_name: 'QxFlow website',
-      email: email,          // Web3Forms makes this the reply-to address
-      company: company,
-      phone: phone || 'not given'
+      first_name: d.first,
+      last_name: d.last,
+      email: d.email,          // Web3Forms makes this the reply-to address
+      company: d.company,
+      phone: d.phone || 'not given'
     }).then(function () {
       busy(false);
-      showDone();
+      showDone(d.first);
     }, function (err) {
       busy(false);
       if (window.console) console.warn('QxFlow demo request failed:', err && err.message);
-      showError(email, company, phone);
+      showError(d);
     });
   });
 })();
