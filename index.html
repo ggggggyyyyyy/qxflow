@@ -97,6 +97,9 @@ h1 em{font-family:var(--serif);font-style:italic;font-weight:500;letter-spacing:
 .frame:-webkit-full-screen{width:100vw;height:100vh;margin:0;border:0;border-radius:0;background:#000;aspect-ratio:auto;box-shadow:none}
 .frame:-webkit-full-screen video{object-fit:contain;cursor:default}
 .frame:-webkit-full-screen .fsbar{display:flex}
+/* the browser's own full-screen button puts the video itself in full screen: show the whole picture, never crop */
+.frame video:fullscreen{object-fit:contain;cursor:default}
+.frame video:-webkit-full-screen{object-fit:contain;cursor:default}
 .frame.idle{cursor:none}
 .frame.idle .fs,.frame.idle .fsbar{opacity:0;pointer-events:none}
 .note{font-size:13px;color:var(--ink3);margin:12px 2px 0}
